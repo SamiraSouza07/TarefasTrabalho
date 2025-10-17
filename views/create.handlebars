@@ -1,0 +1,57 @@
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Criar Nova Tarefa</title>
+    <style>
+      body { font-family: "Poppins", sans-serif; background:
+      linear-gradient(135deg, #f9f9fb, #e6e9f0); color: #333; display: flex;
+      flex-direction: column; align-items: center; justify-content: center;
+      height: 100vh; margin: 0; } h2 { font-size: 1.8rem; color: #2c2c2c;
+      margin-bottom: 1.2rem; text-align: center; } .form { background: #fff;
+      padding: 2rem 2.5rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,
+      0, 0, 0.1); width: 100%; max-width: 400px; } label { font-weight: 600;
+      margin-bottom: 0.4rem; display: block; color: #444; } .form-text { width:
+      100%; padding: 0.8rem 1rem; margin-bottom: 1.2rem; border: 1px solid #ccc;
+      border-radius: 10px; font-size: 1rem; transition: border-color 0.3s,
+      box-shadow 0.3s; } .form-text:focus { outline: none; border-color:
+      #6a5acd; box-shadow: 0 0 5px rgba(106, 90, 205, 0.3); } .btn { width:
+      100%; background-color: #6a5acd; color: white; border: none; padding:
+      0.9rem; font-size: 1rem; font-weight: 600; border-radius: 10px; cursor:
+      pointer; transition: background-color 0.3s, transform 0.2s; } .btn:hover {
+      background-color: #5848c2; transform: scale(1.02); } .btn:active {
+      transform: scale(0.98); }
+    </style>
+  </head>
+  <body>
+    <h2>Criando uma nova tarefa</h2>
+    <form action="/tasks/create" method="post" class="form">
+      <label>Título:</label>
+      <input
+        class="form-text"
+        type="text"
+        name="title"
+        placeholder="O que precisa ser feito?"
+        required
+      />
+      <label>Descrição:</label>
+      <input
+        type="text"
+        name="description"
+        placeholder="Algum detalhe extra?"
+        class="form-text"
+      />
+      <label>Prioridade:</label>
+      <select name="priority" class="form-text" required>
+        <option value="Baixa">Baixa</option>
+        <option value="Média">Média</option>
+        <option value="Alta">Alta</option>
+      </select>
+
+      <label>Data de Entrega:</label>
+      <input type="date" name="dueDate" class="form-text" />
+
+      <button type="submit" class="btn">Criar Tarefa</button>
+    </form>
+  </body>
+</html>

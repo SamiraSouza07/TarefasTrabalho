@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editar Tarefa</title>
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #f9f9fb, #e6e9f0);
+        color: #333;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      h2 {
+        font-size: 1.8rem;
+        color: #2c2c2c;
+        margin-bottom: 1.2rem;
+        text-align: center;
+      }
+
+      .form {
+        background: #fff;
+        padding: 2rem 2.5rem;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      label {
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+        color: #444;
+      }
+
+      .form-text {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        margin-bottom: 1.2rem;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: border-color 0.3s, box-shadow 0.3s;
+      }
+
+      .form-text:focus {
+        outline: none;
+        border-color: #6a5acd;
+        box-shadow: 0 0 5px rgba(106, 90, 205, 0.3);
+      }
+
+      input[type="checkbox"] {
+        accent-color: #6a5acd;
+        transform: scale(1.2);
+        cursor: pointer;
+        margin-left: 0.5rem;
+      }
+
+      .btn {
+        width: 100%;
+        background-color: #6a5acd;
+        color: white;
+        border: none;
+        padding: 0.9rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s;
+      }
+
+      .btn:hover {
+        background-color: #5848c2;
+        transform: scale(1.02);
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Editando a tarefa: {{task.title}}</h2>
+
+    <form action="/tasks/edit" method="post" class="form">
+      <div class="form-group">
+        <input type="hidden" name="id" value="{{task.id}}" />
+
+        <label for="title">Título:</label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          value="{{task.title}}"
+          class="form-text"
+          required
+        />
+
+        <label for="description">Descrição:</label>
+        <input
+          type="text"
+          id="description"
+          name="description"
+          value="{{task.description}}"
+          class="form-text"
+        />
+
+        <label for="priority">Prioridade:</label>
+        <select name="priority" id="priority" class="form-text">
+          <option value="Baixa" {{#if (eq task.priority "Baixa")}}selected{{/if}}>
+            Baixa
+          </option>
+          <option value="Média" {{#if (eq task.priority "Média")}}selected{{/if}}>
+            Média
+          </option>
+          <option value="Alta" {{#if (eq task.priority "Alta")}}selected{{/if}}>
+            Alta
+          </option>
+        </select>
+
+        <label for="dueDate">Data de Entrega:</label>
+        <input
+          type="date"
+          id="dueDate"
+          name="dueDate"
+          value="{{task.dueDate}}"
+          class="form-text"
+        />
+
+        <label for="done">
+          Concluída?
+          <input
+            type="checkbox"
+            id="done"
+            name="done"
+            {{#if task.done}}checked{{/if}}
+          />
+        </label>
+
+        <button type="submit" class="btn">Salvar Alterações</button>
+      </div>
+    </form>
+  </body>
+</html>
